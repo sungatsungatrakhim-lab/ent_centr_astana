@@ -67,17 +67,17 @@ export function Dashboard() {
             <Link to="/payments" className="small">Все оплаты</Link>
           </div>
           <div className="table-wrap">
-            <table>
+            <table className="stack">
               <thead>
                 <tr><th>Ученик</th><th>Группа</th><th>Сумма</th><th>Просрочка</th></tr>
               </thead>
               <tbody>
                 {debts.map((d) => (
                   <tr key={d.student}>
-                    <td className="strong">{d.student}</td>
-                    <td className="muted">{d.group}</td>
-                    <td>{formatMoney(d.amount)}</td>
-                    <td><Pill color="pink">{d.days}</Pill></td>
+                    <td className="strong cell-main">{d.student}</td>
+                    <td className="muted" data-label="Группа">{d.group}</td>
+                    <td data-label="Сумма">{formatMoney(d.amount)}</td>
+                    <td data-label="Просрочка"><Pill color="pink">{d.days}</Pill></td>
                   </tr>
                 ))}
               </tbody>

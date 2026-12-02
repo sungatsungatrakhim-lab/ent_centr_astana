@@ -63,14 +63,14 @@ export function Students() {
 
       <div className="card card-table">
         <div className="table-wrap">
-          <table>
+          <table className="stack">
             <thead>
               <tr><th>Ученик</th><th>Телефон родителя</th><th>Группа</th><th>Профильные предметы</th><th>Последний пробный</th><th>Посещаемость</th><th>Оплата</th></tr>
             </thead>
             <tbody>
               {visible.map((s) => (
                 <tr key={s.id}>
-                  <td>
+                  <td className="cell-main">
                     <div className="person">
                       <Avatar name={s.name} />
                       <div>
@@ -79,21 +79,21 @@ export function Students() {
                       </div>
                     </div>
                   </td>
-                  <td className="muted">{s.parentPhone}</td>
-                  <td>{s.group}</td>
-                  <td>{s.subjects}</td>
-                  <td>{s.lastScore ? <><span className="score">{s.lastScore}</span><span className="muted"> / 140</span></> : <span className="muted">ещё не сдавал</span>}</td>
-                  <td>
+                  <td className="muted" data-label="Телефон родителя">{s.parentPhone}</td>
+                  <td data-label="Группа">{s.group}</td>
+                  <td data-label="Предметы">{s.subjects}</td>
+                  <td data-label="Пробный ЕНТ">{s.lastScore ? <span><span className="score">{s.lastScore}</span><span className="muted"> / 140</span></span> : <span className="muted">ещё не сдавал</span>}</td>
+                  <td data-label="Посещаемость">
                     <div className="inline">
                       <Progress value={s.attendance} width={80} />
                       <span className="small">{s.attendance}%</span>
                     </div>
                   </td>
-                  <td><Pill color={payStatusInfo[s.payStatus].color}>{payStatusInfo[s.payStatus].label}</Pill></td>
+                  <td data-label="Оплата"><Pill color={payStatusInfo[s.payStatus].color}>{payStatusInfo[s.payStatus].label}</Pill></td>
                 </tr>
               ))}
               {visible.length === 0 && (
-                <tr><td colSpan={7} className="empty">Никого не нашли. Попробуйте изменить поиск или фильтр.</td></tr>
+                <tr><td colSpan={7} className="empty cell-main">Никого не нашли. Попробуйте изменить поиск или фильтр.</td></tr>
               )}
             </tbody>
           </table>

@@ -74,7 +74,7 @@ export function Payments() {
           <FilterChips options={FILTERS} value={filter} onChange={setFilter} />
         </div>
         <div className="table-wrap">
-          <table>
+          <table className="stack">
             <thead>
               <tr><th>Дата</th><th>Ученик</th><th>Группа</th><th>За месяц</th><th>Сумма</th><th>Способ</th><th>Статус</th><th></th></tr>
             </thead>
@@ -83,13 +83,13 @@ export function Payments() {
                 const info = payStatusInfo[p.status];
                 return (
                   <tr key={p.id}>
-                    <td className="muted">{p.date ?? '—'}</td>
-                    <td className="strong">{p.student}</td>
-                    <td>{p.group}</td>
-                    <td>{p.month}</td>
-                    <td className="strong">{formatMoney(p.amount)}</td>
-                    <td className="muted">{p.method ?? '—'}</td>
-                    <td>
+                    <td className="muted" data-label="Дата">{p.date ?? '—'}</td>
+                    <td className="strong cell-main">{p.student}</td>
+                    <td data-label="Группа">{p.group}</td>
+                    <td className="hide-mobile" data-label="За месяц">{p.month}</td>
+                    <td className="strong" data-label="Сумма">{formatMoney(p.amount)}</td>
+                    <td className="muted" data-label="Способ">{p.method ?? '—'}</td>
+                    <td data-label="Статус">
                       <label className="sr-only" htmlFor={`st-${p.id}`}>Статус оплаты: {p.student}</label>
                       <select
                         id={`st-${p.id}`}
@@ -103,14 +103,14 @@ export function Payments() {
                         <option value="overdue">Просрочено</option>
                       </select>
                     </td>
-                    <td>
+                    <td className="cell-action">
                       {p.status !== 'paid' && <button className="btn btn-whatsapp btn-sm">Напомнить в WhatsApp</button>}
                     </td>
                   </tr>
                 );
               })}
               {visible.length === 0 && (
-                <tr><td colSpan={8} className="empty">Здесь пока пусто</td></tr>
+                <tr><td colSpan={8} className="empty cell-main">Здесь пока пусто</td></tr>
               )}
             </tbody>
           </table>

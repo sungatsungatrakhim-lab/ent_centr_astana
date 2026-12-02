@@ -61,7 +61,7 @@ export function Tests() {
       <div className="card card-table">
         <h2 style={{ padding: '0 12px 8px' }}>Результаты учеников</h2>
         <div className="table-wrap">
-          <table>
+          <table className="stack">
             <thead>
               <tr><th>Ученик</th><th>Группа</th><th>Мат. грамотность /10</th><th>Чтение /10</th><th>История КЗ /20</th><th>Профиль 1 /50</th><th>Профиль 2 /50</th><th>Итого /140</th><th>К прошлому</th></tr>
             </thead>
@@ -71,15 +71,15 @@ export function Tests() {
                 const diff = t - r.previousTotal;
                 return (
                   <tr key={r.student}>
-                    <td className="strong">{r.student}</td>
-                    <td className="muted">{r.group}</td>
-                    <td>{r.mathLiteracy}</td>
-                    <td>{r.readingLiteracy}</td>
-                    <td>{r.history}</td>
-                    <td>{r.profile1}</td>
-                    <td>{r.profile2}</td>
-                    <td className="score">{t}</td>
-                    <td><Pill color={diff >= 0 ? 'green' : 'pink'}>{diff >= 0 ? `+${diff}` : `−${Math.abs(diff)}`}</Pill></td>
+                    <td className="strong cell-main">{r.student}</td>
+                    <td className="muted" data-label="Группа">{r.group}</td>
+                    <td data-label="Мат. грамотность /10">{r.mathLiteracy}</td>
+                    <td data-label="Чтение /10">{r.readingLiteracy}</td>
+                    <td data-label="История КЗ /20">{r.history}</td>
+                    <td data-label="Профиль 1 /50">{r.profile1}</td>
+                    <td data-label="Профиль 2 /50">{r.profile2}</td>
+                    <td className="score" data-label="Итого /140">{t}</td>
+                    <td data-label="К прошлому"><Pill color={diff >= 0 ? 'green' : 'pink'}>{diff >= 0 ? `+${diff}` : `−${Math.abs(diff)}`}</Pill></td>
                   </tr>
                 );
               })}

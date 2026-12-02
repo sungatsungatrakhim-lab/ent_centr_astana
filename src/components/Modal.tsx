@@ -1,11 +1,12 @@
 import { useEffect, type FormEvent, type ReactNode } from 'react';
 
 // Всплывающее окно с формой. Закрывается по Esc, клику на фон или кнопке «Отмена».
-export function Modal({ title, onClose, onSubmit, submitLabel, children }: {
+export function Modal({ title, onClose, onSubmit, submitLabel, onDelete, children }: {
   title: string;
   onClose: () => void;
   onSubmit: () => void;
   submitLabel: string;
+  onDelete?: () => void; // если передать — появится красная кнопка «Удалить»
   children: ReactNode;
 }) {
   useEffect(() => {
@@ -25,6 +26,11 @@ export function Modal({ title, onClose, onSubmit, submitLabel, children }: {
         <h2>{title}</h2>
         <div className="form-fields">{children}</div>
         <div className="modal-actions">
+          {onDelete && (
+            <button type="button" className="btn btn-danger" onClick={onDelete}>
+              Удалить
+            </button>
+          )}
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             Отмена
           </button>

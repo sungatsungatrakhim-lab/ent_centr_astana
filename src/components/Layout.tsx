@@ -9,11 +9,11 @@ const icons = {
 };
 
 const links = [
-  { to: '/', label: 'Главная', icon: icons.home },
-  { to: '/students', label: 'Ученики', icon: icons.users },
-  { to: '/groups', label: 'Группы и расписание', icon: icons.calendar },
-  { to: '/payments', label: 'Оплаты', icon: icons.wallet },
-  { to: '/tests', label: 'Пробные ЕНТ', icon: icons.chart },
+  { to: '/', label: 'Главная', short: 'Главная', icon: icons.home },
+  { to: '/students', label: 'Ученики', short: 'Ученики', icon: icons.users },
+  { to: '/groups', label: 'Группы и расписание', short: 'Расписание', icon: icons.calendar },
+  { to: '/payments', label: 'Оплаты', short: 'Оплаты', icon: icons.wallet },
+  { to: '/tests', label: 'Пробные ЕНТ', short: 'ЕНТ', icon: icons.chart },
 ];
 
 // Общий каркас: боковое меню слева, страница справа
@@ -31,7 +31,8 @@ export function Layout() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {l.icon}
               </svg>
-              {l.label}
+              <span className="label-full">{l.label}</span>
+              <span className="label-short">{l.short}</span>
             </NavLink>
           ))}
         </div>
