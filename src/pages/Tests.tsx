@@ -4,7 +4,7 @@ import { scoreDistribution, testResults, weakTopics } from '../data/mock';
 
 const total = (r: (typeof testResults)[number]) => r.mathLiteracy + r.readingLiteracy + r.history + r.profile1 + r.profile2;
 
-const topicColor = (p: number) => (p < 50 ? '#A1261F' : p < 65 ? '#9A4A00' : '#2F4BFF');
+const topicColor = (p: number) => (p < 50 ? '#A1261F' : p < 65 ? '#9A4A00' : '#2B2F36');
 
 export function Tests() {
   const [test, setTest] = useState('Пробный №6 · 21 ноября');
@@ -41,7 +41,7 @@ export function Tests() {
             data={scoreDistribution.map((d) => ({ label: d.range, value: d.count }))}
             max={Math.max(...scoreDistribution.map((d) => d.count))}
             height={150}
-            highlight={(i) => (i < 2 ? '#F4A3A3' : i >= 4 ? '#2F4BFF' : '#C7D0FF')}
+            highlight={(i) => (i < 2 ? '#F4A3A3' : i >= 4 ? '#2B2F36' : '#C9CDD4')}
           />
         </div>
         <div className="card">

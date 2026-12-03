@@ -50,7 +50,7 @@ export function Pill({ color, children }: { color: ColorKey; children: ReactNode
 }
 
 // Полоска прогресса
-export function Progress({ value, color = '#2F4BFF', track = '#EEF1F6', width }: {
+export function Progress({ value, color = '#2B2F36', track = '#EEF1F6', width }: {
   value: number;
   color?: string;
   track?: string;

@@ -6,9 +6,9 @@
   --line: #eef1f6;
   --text: #141a2e;
   --muted: #5b6478;
-  --accent: #2f4bff;
-  --accent-dark: #1f35c9;
-  --nav: #0f1b3d;
+  --accent: #2B2F36;
+  --accent-dark: #15171B;
+  --nav: #1E2126;
 }
 
 * { box-sizing: border-box; }
@@ -50,11 +50,11 @@ a:hover { color: var(--accent-dark); }
   height: 100vh;
 }
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 14px 24px; color: #fff; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; }
-.logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.logo-mark { width: 36px; height: 36px; border-radius: 10px; background: #4a4f58; display: flex; align-items: center; justify-content: center; font-weight: 800; }
 .nav-links { display: flex; flex-direction: column; gap: 4px; }
-.nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; color: #c9d1ec; text-decoration: none; font-size: 15px; min-height: 44px; }
-.nav-link:hover { background: #1b2a57; color: #fff; }
-.nav-link.active { background: var(--accent); color: #fff; }
+.nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; color: #C4C8CF; text-decoration: none; font-size: 15px; min-height: 44px; }
+.nav-link:hover { background: #2E3239; color: #fff; }
+.nav-link.active { background: #4a4f58; color: #fff; }
 .label-short { display: none; }
 
 .content { flex: 1; min-width: 0; padding: 28px 32px; }
@@ -86,7 +86,7 @@ a:hover { color: var(--accent-dark); }
 .lesson-time { font-family: Manrope, sans-serif; font-weight: 700; font-size: 15px; width: 52px; }
 .lead-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .person { display: flex; align-items: center; gap: 10px; }
-.avatar { border-radius: 50%; background: #e8ecff; color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.avatar { border-radius: 50%; background: #ECEEF1; color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
 
 /* ===== Метки, полоски, график ===== */
 .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -138,14 +138,14 @@ td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; white
 .day-head { padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; font-weight: 600; }
 .day-head.today { background: var(--accent); color: #fff; }
 .lesson { padding: 10px; border-radius: 10px; display: flex; flex-direction: column; gap: 2px; border: 0; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
-.lesson:hover { outline: 2px solid rgba(47, 75, 255, 0.35); }
+.lesson:hover { outline: 2px solid rgba(43, 47, 54, 0.35); }
 .lesson-add { border: 1px dashed #c7cfe0; background: transparent; border-radius: 10px; padding: 10px; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; min-height: 44px; }
 .lesson-add:hover { border-color: var(--accent); color: var(--accent); }
 .week-mobile { display: none; }
 .day-tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 16px; padding-bottom: 4px; }
 .day-tab { flex: 1 0 52px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); background: #fff; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; min-height: 56px; }
 .day-tab .strong { font-size: 16px; color: var(--text); }
-.day-tab.active { background: var(--accent); border-color: var(--accent); color: #dfe5ff; }
+.day-tab.active { background: var(--accent); border-color: var(--accent); color: #D9DCE1; }
 .day-tab.active .strong { color: #fff; }
 .day-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .day-list .lesson { padding: 14px; }
@@ -153,7 +153,7 @@ td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; white
 .lesson-t { font-size: 12px; font-weight: 700; }
 
 /* ===== Модальное окно ===== */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 27, 61, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20, 22, 26, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .modal { background: #fff; border-radius: 20px; padding: 24px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
 .form-fields { display: flex; flex-direction: column; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1; min-width: 0; }
@@ -165,7 +165,7 @@ td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; white
   .layout { flex-direction: column; background: var(--bg); }
 
   /* Меню превращается в нижнюю панель, как в мобильных приложениях */
-  .sidebar { position: fixed; bottom: 0; left: 0; right: 0; top: auto; width: 100%; height: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 -4px 16px rgba(15, 27, 61, 0.15); }
+  .sidebar { position: fixed; bottom: 0; left: 0; right: 0; top: auto; width: 100%; height: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: 0 -4px 16px rgba(20, 22, 26, 0.15); }
   .logo { display: none; }
   .nav-links { flex-direction: row; gap: 2px; }
   .nav-link { flex: 1; flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 11px; justify-content: center; min-height: 56px; text-align: center; }

@@ -36,7 +36,7 @@ export function Dashboard() {
           <BarChart
             data={monthlyScores.map((m) => ({ label: m.month, value: m.score }))}
             max={140}
-            highlight={(i) => (i === monthlyScores.length - 1 ? '#2F4BFF' : '#C7D0FF')}
+            highlight={(i) => (i === monthlyScores.length - 1 ? '#2B2F36' : '#C9CDD4')}
           />
         </div>
 

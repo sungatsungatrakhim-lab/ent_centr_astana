@@ -2,7 +2,7 @@ import type { ColorKey, PayStatus } from '../types';
 
 // Пастельный фон + насыщенный цвет текста для каждой метки
 export const palette: Record<ColorKey, { bg: string; border: string; fg: string }> = {
-  blue: { bg: '#E8ECFF', border: '#D3DAFF', fg: '#2F4BFF' },
+  blue: { bg: '#ECEEF1', border: '#DCDFE4', fg: '#2B2F36' },
   green: { bg: '#E3F6EA', border: '#C8EBD5', fg: '#146C3A' },
   purple: { bg: '#F1E9FF', border: '#E0D0FF', fg: '#6A35C9' },
   orange: { bg: '#FFF0E0', border: '#FFDDB8', fg: '#9A4A00' },
